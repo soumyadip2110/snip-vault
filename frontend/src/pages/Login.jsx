@@ -1,5 +1,4 @@
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { loginUser } from '../features/auth/authThunks.js';
 
@@ -9,6 +8,20 @@ function Login() {
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [showWakeUpMessage, setShowWakeUpMessage] = useState(false);
+
+    useEffect(() => {
+        if (status !== 'loading') {
+            setShowWakeUpMessage(false);
+            return;
+        }
+
+        const timeoutId = setTimeout(() => {
+            setShowWakeUpMessage(true);
+        }, 5000);
+
+        return () => clearTimeout(timeoutId);
+    }, [status]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -47,7 +60,15 @@ function Login() {
                 </button>
             </form>
 
-            {error && <p>{error}</p>}
+            {showWakeUpMessage && (
+                <p role="status" aria-live="polite">
+                    The server may be waking up after a period of inactivity.
+                    This can take up to a minute on our free hosting plan.
+                    Please wait while we connect you.
+                </p>
+            )}
+
+            {error && <p role="alert">{error}</p>}
         </div>
     );
 }

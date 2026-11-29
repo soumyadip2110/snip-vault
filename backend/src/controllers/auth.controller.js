@@ -192,9 +192,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
     }
 
     const safeUser = await User.findById(user._id)
-        .select(
-            '-password -refreshToken -previousRefreshToken -previousRefreshTokenExpiresAt'
-        );
+        .select('-password -refreshToken -previousRefreshToken -previousRefreshTokenExpiresAt');
 
     return res
         .status(200)
